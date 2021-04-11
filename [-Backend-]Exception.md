@@ -4,7 +4,7 @@ json으로 반환할 객체에 getter가 없어서 발생
 해결 : getter 추가
 ```
 
-- sqlsytax 예외
+- sqlsyntax 예외
 ```
 * 일대다 관계 매핑 시 관계설정을 안해줘, sql 문법 오류가 있어 발생
 해결 : '일'쪽에 MappedCollection(idColumn = '참조하는 쪽의 외래키 명')

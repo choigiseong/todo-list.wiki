@@ -13,4 +13,5 @@ json으로 반환할 객체에 getter가 없어서 발생
 해결 : @Embedded로 설정
 https://wbluke.tistory.com/23
 https://spring.getdocs.org/en-US/spring-data-docs/spring-data-jdbc/reference/jdbc.repositories/jdbc.entity-persistence.html
+https://prog.world/introduction-to-spring-data-jdbc-baeldung/
 ```

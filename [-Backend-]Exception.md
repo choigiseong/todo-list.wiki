@@ -12,4 +12,5 @@ json으로 반환할 객체에 getter가 없어서 발생
 * 일급컬렉션 사용시 컬럼으로 인식해줘, 문제 발생
 해결 : @Embedded로 설정
 https://wbluke.tistory.com/23
+https://spring.getdocs.org/en-US/spring-data-docs/spring-data-jdbc/reference/jdbc.repositories/jdbc.entity-persistence.html
 ```

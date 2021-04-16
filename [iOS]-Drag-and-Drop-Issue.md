@@ -49,7 +49,6 @@ final class Model: NSObject, Codable, NSItemProviderReading, NSItemProviderWriti
         self.name = name
         self.character = character
         self.favorite = favorite
-
     }
     
     static var readableTypeIdentifiersForItemProvider: [String] {

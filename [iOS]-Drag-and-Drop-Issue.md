@@ -102,10 +102,10 @@ func tableView(_ tableView: UITableView, performDropWith coordinator: UITableVie
     coordinator.session.loadObjects(ofClass: NSString.self) { items in
         guard let strings = items as? [String] else { return }
         var indexPaths = [IndexPath]()
-         for (index, string) in strings.enumerated() {
-             let indexPath = IndexPath(row: destinationIndexPath.row + index, section: destinationIndexPath.section)
-             // 데이터 이동
-             if tableView == self.firstTableView {
+        for (index, string) in strings.enumerated() {
+            let indexPath = IndexPath(row: destinationIndexPath.row + index, section: destinationIndexPath.section)
+            // 데이터 이동
+            if tableView == self.firstTableView {
                 self.firstData.addItem(string, at: indexPath.row)
                 if self.secondData.data.contains(string) {
                     self.secondData.removeData(target: string)

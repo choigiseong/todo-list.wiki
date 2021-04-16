@@ -189,7 +189,7 @@ func tableView(_ tableView: UITableView, dragSessionDidEnd session: UIDragSessio
     }
 ```
 
-중간에 <code>dragItems(for: indexPath)</code>를 사용하고 있는데, 데이터를 갖고 있는 구조체 각각에 아래 메소드를 추가했습니다.
+중간에 <code>dragItems(for: indexPath)</code>를 사용하고 있는데, 데이터를 갖고 있는 **클래스** 각각에 아래 메소드를 추가했습니다. 클래스를 강조한 이유는 이 글 가장 아래에 있습니다.
 
 ```swift
 func dragItems(for indexPath: IndexPath) -> [UIDragItem] {
@@ -268,3 +268,7 @@ Table View 사이 이동에서 <code>performDropWith</code> 메소드에 DragCoo
 ## 짚고 넘어가야 하는 부분
 
 Drag가 시작되는 시점과 Drop이 되는 시점에 두 데이터의 개수를 print 해봤습니다. 두 Table View가 각각 7개의 row를 갖고 있는데, Table View 사이 이동 시, 예를 들어 왼쪽에서 오른쪽으로 하나를 넘길 때 print되는 개수가 각각 6, 8개여야 하지만 7, 8개로 print됩니다. 그런데 다시 어떤 하나를 Drag하려고 할 때는 정상적인 개수, 즉 6, 8개로 print됩니다. 이 부분은 아직 정확히 파악하지 못한 부분으로 더 생각해봐야 합니다.
+
+앞서 데이터를 갖고 있는 클래스를 말씀드렸습니다. 구조체로 해보니 Table View 내 reordering에서 thread 에러가 발생하기 때문입니다. 클래스로 하면 아래처럼 정상적으로 작동합니다.
+
+![](https://images.velog.io/images/panther222128/post/8bc8ca69-808b-4cd8-8e35-4f0cd1783dbf/ezgif.com-rotate.gif)

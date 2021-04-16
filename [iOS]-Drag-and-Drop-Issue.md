@@ -1,3 +1,7 @@
+velog가 읽기 편하시다면 아래 링크에서 확인이 가능합니다.
+
+<https://velog.io/@panther222128/Drag-and-Drop-Issue>
+
 ## Drag and Drop Delegate
 
 둘 이 상의 Table View 사이에서 cell 이동을 하려면, 애플이 WWDC17에서 소개한 Drag Delegate와 Drop Delegate의 사용이 필요합니다. 둘 이상의 Table View 이동뿐만 아니라 다른 앱으로 이동할 수 있도록 해주기도 합니다. 단지 두 가지 메소드를 작성하는 것만으로 Drag and Drop이 가능합니다.

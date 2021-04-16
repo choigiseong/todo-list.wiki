@@ -278,3 +278,52 @@ Drag가 시작되는 시점과 Drop이 되는 시점에 두 데이터의 개수�
 앞서 데이터를 갖고 있는 클래스를 말씀드렸습니다. 구조체로 해보니 Table View 내 reordering에서 thread 에러가 발생하기 때문입니다. 클래스로 하면 아래처럼 정상적으로 작동합니다.
 
 ![](https://images.velog.io/images/panther222128/post/8bc8ca69-808b-4cd8-8e35-4f0cd1783dbf/ezgif.com-rotate.gif)
+
+## 더 알아봐야 하는 내용
+
+### Core Foundation?
+
+간단히 String만을 담는 두 Table View의 데이터 이동에서 Drag Delegate 메소드는 아래와 같습니다. 내용을 살펴보면 <code>typeIdentifier: kUTTypePlainText as String</code>가 등장합니다.
+
+```swift
+func tableView(_ tableView: UITableView, itemsForBeginning session: UIDragSession, at indexPath: IndexPath) -> [UIDragItem] {
+        let item = tableView == memberNameTableView ? memberNameData.data[indexPath.row] : memberNameSecondData.data[indexPath.row]
+        guard let data = item.data(using: .utf8) else { return [] }
+        let itemProvider = NSItemProvider(item: data as NSData, typeIdentifier: kUTTypePlainText as String)
+        return [UIDragItem(itemProvider: itemProvider)]
+    }
+```
+
+위에서 String을 세 개 담는 생성한 객체가 타입인 경우 모델에 다음과 같은 내용이 작성되어 있습니다.
+
+```swift
+static var readableTypeIdentifiersForItemProvider: [String] {
+        return [(kUTTypeData) as String]
+    }
+ 
+static var writableTypeIdentifiersForItemProvider: [String] {
+    return [(kUTTypeData) as String]
+}
+```
+
+kUTType으로 시작하는 것이 있는데, alt 클릭하면 <code>let kUTType~: CFString</code>라고 나옵니다. CF는 Core Foundation을 의미하는데, 찾아보면 아래 링크와 같습니다.
+
+<https://developer.apple.com/documentation/corefoundation>
+
+>Access low-level functions, primitive data types, and various collection types that are bridged seamlessly with the Foundation framework.
+
+low-level function, primitive data types, 그리고 다양한 collection 타입에 접근할 수 있도록 하는 모양입니다. Foundation framework와 매끄럽게 연결되도록 한다고 합니다. Drag and Drop은 시스템, 운영체제 내에서 영향을 받는 모양입니다.
+
+### NSItemProvider?
+
+<https://developer.apple.com/documentation/foundation/nsitemprovider>
+
+>An item provider for conveying data or a file between processes during drag and drop or copy/paste activities, or from a host app to an app extension.
+
+데이터 혹은 파일을 Drag and Drop, copy/paste, host 앱에서 앱 extension 사이 이동하는 동안 전달할 수 있게 하는 객체로 보입니다. 아래 다음과 같은 내용이 있습니다. 비동기로 작동하는 모양입니다.
+
+```swift
+DispatchQueue.main.async {
+    // work that impacts the user interface
+}
+```

@@ -277,6 +277,8 @@ Drag가 시작되는 시점과 Drop이 되는 시점에 두 데이터의 개수�
 
 앞서 데이터를 갖고 있는 클래스를 말씀드렸습니다. 구조체로 해보니 Table View 내 reordering에서 thread 에러가 발생하기 때문입니다. 클래스로 하면 아래처럼 정상적으로 작동합니다.
 
+![](https://images.velog.io/images/panther222128/post/b0d3a7a2-66a2-4d1c-8037-dc15f8dd6ec2/ezgif.com-rotate-2.gif)
+
 ## 더 알아봐야 하는 내용
 
 ### Core Foundation?

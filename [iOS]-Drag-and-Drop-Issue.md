@@ -246,7 +246,7 @@ func tableView(_ tableView: UITableView, performDropWith coordinator: UITableVie
                     } )
                 }
             }
-            dragCoordinator.dragCompleted = true
+        dragCoordinator.dragCompleted = true
         }
     }
 }

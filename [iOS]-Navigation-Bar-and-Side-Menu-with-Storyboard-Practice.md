@@ -144,3 +144,5 @@ class ViewController: UIViewController {
 ```
 
 의미를 해석하면 사용자가 버튼을 누르기 전 ContainerViewController는 sideMenuOpen이 false이면서 동시에 숨겨져 있고, 버튼을 누르면 sideMenuOpen이 true로 바뀌는 동시에 sideMenuTrailingLayout.constant를 0으로 되면서 화면에 보이도록 하는 것입니다.
+
+![](https://images.velog.io/images/panther222128/post/9fe53ab2-6c14-4c7d-95df-dd8ab005dd2f/ezgif.com-video-to-gif-4.gif)

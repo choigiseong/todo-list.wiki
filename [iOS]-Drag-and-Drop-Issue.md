@@ -23,11 +23,11 @@ func tableView(_ tableView: UITableView, performDropWith coordinator: UITableVie
 
 ```swift
 func tableView(_ tableView: UITableView, itemsForBeginning session: UIDragSession, at indexPath: IndexPath) -> [UIDragItem] {
-        let item = tableView == firstTableView ? firstData.data[indexPath.row] : secondData.data[indexPath.row]
-        guard let data = item.data(using: .utf8) else { return [] }
-        let itemProvider = NSItemProvider(item: data as NSData, typeIdentifier: kUTTypePlainText as String)
-        return [UIDragItem(itemProvider: itemProvider)]
-    }
+    let item = tableView == firstTableView ? firstData.data[indexPath.row] : secondData.data[indexPath.row]
+    guard let data = item.data(using: .utf8) else { return [] }
+    let itemProvider = NSItemProvider(item: data as NSData, typeIdentifier: kUTTypePlainText as String)
+    return [UIDragItem(itemProvider: itemProvider)]
+}
 ```
 
 다른 내용보다 우선 NSItemProvider가 필요하다는 점을 기억해야 합니다. NSItemProvider가 되려면 NSItemProviderWriting, NSItemProviderReading 프로토콜을 준수하고 있어야 하며, NSString, NSAttributedString, NSURL, UIColor, UIImage는 이미 두 가지 프로토콜을 준수하고 있기 때문에 바로 Drag and Drop이 가능합니다.
@@ -91,38 +91,38 @@ final class Model: NSObject, Codable, NSItemProviderReading, NSItemProviderWriti
 
 ```swift
 func tableView(_ tableView: UITableView, performDropWith coordinator: UITableViewDropCoordinator) {
-        let destinationIndexPath: IndexPath
-        if let indexPath = coordinator.destinationIndexPath {
-            destinationIndexPath = indexPath
-        } else {
-            let section = tableView.numberOfSections - 1
-            let row = tableView.numberOfRows(inSection: section)
-            destinationIndexPath = IndexPath(row: row, section: section)
-        }
-        coordinator.session.loadObjects(ofClass: NSString.self) { items in
-            guard let strings = items as? [String] else { return }
-            var indexPaths = [IndexPath]()
-            for (index, string) in strings.enumerated() {
-                let indexPath = IndexPath(row: destinationIndexPath.row + index, section: destinationIndexPath.section)
-                // 데이터 이동
-                if tableView == self.firstTableView {
-                    self.firstData.addItem(string, at: indexPath.row)
-                    if self.secondData.data.contains(string) {
-                        self.secondData.removeData(target: string)
-                        self.firstTableView.reloadData()
-                    }
-                } else {
-                    self.secondData.addItem(string, at: indexPath.row)
-                    if self.firstData.data.contains(string) {
-                        self.firstData.removeData(target: string)
-                        self.secondTableView.reloadData()
-                    }
-                }
-                indexPaths.append(indexPath)
-            }
-            tableView.insertRows(at: indexPaths, with: .automatic)
-        }
+    let destinationIndexPath: IndexPath
+    if let indexPath = coordinator.destinationIndexPath {
+        destinationIndexPath = indexPath
+    } else {
+        let section = tableView.numberOfSections - 1
+        let row = tableView.numberOfRows(inSection: section)
+        destinationIndexPath = IndexPath(row: row, section: section)
     }
+    coordinator.session.loadObjects(ofClass: NSString.self) { items in
+        guard let strings = items as? [String] else { return }
+        var indexPaths = [IndexPath]()
+         for (index, string) in strings.enumerated() {
+             let indexPath = IndexPath(row: destinationIndexPath.row + index, section: destinationIndexPath.section)
+             // 데이터 이동
+             if tableView == self.firstTableView {
+                self.firstData.addItem(string, at: indexPath.row)
+                if self.secondData.data.contains(string) {
+                    self.secondData.removeData(target: string)
+                    self.firstTableView.reloadData()
+                }
+            } else {
+                self.secondData.addItem(string, at: indexPath.row)
+                if self.firstData.data.contains(string) {
+                    self.firstData.removeData(target: string)
+                    self.secondTableView.reloadData()
+                }
+            }
+            indexPaths.append(indexPath)
+        }
+        tableView.insertRows(at: indexPaths, with: .automatic)
+    }
+}
 ```
 
 문제는 생성한 객체의 이동입니다.
@@ -133,8 +133,8 @@ func tableView(_ tableView: UITableView, performDropWith coordinator: UITableVie
 
 ```swift
 func tableView(_ tableView: UITableView, canMoveRowAt indexPath: IndexPath) -> Bool {
-        return true
-    }
+    return true
+}
     
 func tableView(_ tableView: UITableView, moveRowAt sourceIndexPath: IndexPath, to destinationIndexPath: IndexPath) {
     data.moveItem(at: sourceIndexPath.row, to: destinationIndexPath.row)
@@ -169,11 +169,11 @@ This makes it really easy, because you can use the same code to ship on an iPhon
 
 ```swift
 func tableView(_ tableView: UITableView, itemsForBeginning session: UIDragSession, at indexPath: IndexPath) -> [UIDragItem] {
-        let dragCoordinator = DragCoordinator(sourceIndexPath: indexPath)
-        session.localContext = dragCoordinator
-        let result = tableView == firstTableView ? firstData.dragItems(for: indexPath) : secondData.dragItems(for: indexPath)
-        return result
-    }
+    let dragCoordinator = DragCoordinator(sourceIndexPath: indexPath)
+    session.localContext = dragCoordinator
+    let result = tableView == firstTableView ? firstData.dragItems(for: indexPath) : secondData.dragItems(for: indexPath)
+    return result
+}
     
 func tableView(_ tableView: UITableView, dragSessionDidEnd session: UIDragSession) {
     guard let dragCoordinator = session.localContext as? DragCoordinator, dragCoordinator.dragCompleted == true, dragCoordinator.isReordering == false
@@ -190,9 +190,9 @@ func tableView(_ tableView: UITableView, dragSessionDidEnd session: UIDragSessio
         secondTableView.performBatchUpdates( {
             secondData.removeAt(index: sourceIndexPath.item)
             secondTableView.deleteRows(at: [sourceIndexPath], with: .automatic)
-            } )
-        }
+        } )
     }
+}
 ```
 
 중간에 <code>dragItems(for: indexPath)</code>를 사용하고 있는데, 데이터를 갖고 있는 **클래스** 각각에 아래 메소드를 추가했습니다. 클래스를 강조한 이유는 이 글 가장 아래에 있습니다.
@@ -287,19 +287,19 @@ Drag가 시작되는 시점과 Drop이 되는 시점에 두 데이터의 개수�
 
 ```swift
 func tableView(_ tableView: UITableView, itemsForBeginning session: UIDragSession, at indexPath: IndexPath) -> [UIDragItem] {
-        let item = tableView == memberNameTableView ? memberNameData.data[indexPath.row] : memberNameSecondData.data[indexPath.row]
-        guard let data = item.data(using: .utf8) else { return [] }
-        let itemProvider = NSItemProvider(item: data as NSData, typeIdentifier: kUTTypePlainText as String)
-        return [UIDragItem(itemProvider: itemProvider)]
-    }
+    let item = tableView == memberNameTableView ? memberNameData.data[indexPath.row] : memberNameSecondData.data[indexPath.row]
+    guard let data = item.data(using: .utf8) else { return [] }
+    let itemProvider = NSItemProvider(item: data as NSData, typeIdentifier: kUTTypePlainText as String)
+    return [UIDragItem(itemProvider: itemProvider)]
+}
 ```
 
 위에서 String을 세 개 담는 생성한 객체가 타입인 경우 모델에 다음과 같은 내용이 작성되어 있습니다.
 
 ```swift
 static var readableTypeIdentifiersForItemProvider: [String] {
-        return [(kUTTypeData) as String]
-    }
+    return [(kUTTypeData) as String]
+}
  
 static var writableTypeIdentifiersForItemProvider: [String] {
     return [(kUTTypeData) as String]

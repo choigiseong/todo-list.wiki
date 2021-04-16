@@ -198,12 +198,12 @@ func tableView(_ tableView: UITableView, dragSessionDidEnd session: UIDragSessio
 
 ```swift
 func dragItems(for indexPath: IndexPath) -> [UIDragItem] {
-        let movingCard = firstData[indexPath.item]
-        let itemProvider = NSItemProvider(object: movingCard)
-        let dragItem = UIDragItem(itemProvider: itemProvider)
-        dragItem.localObject = movingCard
-        return [dragItem]
-    }
+    let movingCard = firstData[indexPath.item]
+    let itemProvider = NSItemProvider(object: movingCard)
+    let dragItem = UIDragItem(itemProvider: itemProvider)
+    dragItem.localObject = movingCard
+    return [dragItem]
+}
 ```
 
 Drop Delegate 내 메소드는 아래와 같습니다.

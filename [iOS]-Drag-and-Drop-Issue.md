@@ -268,7 +268,7 @@ class DragCoordinator {
 }
 ```
 
-Table View 사이 이동에서 <code>performDropWith</code> 메소드에 DragCoordinator 관련 부분을 삭제하면 여전히 복사가 되는 것으로 기억하고 있습니다. Table View 내의 reordering은 정상적으로 작동합니다. 그런데 DragCoordinator를 추가하면 Table View 사이 이동도 원활하게 작동합니다.
+Table View 사이 이동에서 <code>performDropWith</code> 메소드에 **DragCoordinator 관련 부분을 삭제하면 여전히 복사가 되는 것으로 기억**하고 있습니다. Table View 내의 reordering은 정상적으로 작동합니다. 그런데 DragCoordinator를 추가하면 Table View 사이 이동도 원활하게 작동합니다.
 
 ## 짚고 넘어가야 하는 부분
 
